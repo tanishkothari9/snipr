@@ -34,3 +34,21 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+
+1. Login/Signup page if signup successfull auto login the user.
+2. main url shortener page where url user will be shorten the url.
+3. dashboard where user will see all its shortened urls.
+
+
+
+1. User goes to base url, user sees the page.tsx, this is the main page where user can shorten the url, user is automatically verified using ( /verify api endpoint), if user is not verified then user is redirected to login page.
+if user is verified then user will be able to input the url and shorten it.
+
+2. User inputs the long url , clicks on shorten url button, then api/shorten is called to shorten the url.
+in the endpoint first user is verified and then link is created using then base64 encoding logic.
+
+3. What happens if someone goes to baseurl/slug - > first in the route cachedURL is requested from redis and then click is recorded via api/log endpoint , if there is no cached url then we go to api/resolve endpoint this endpoint gets the url from the database and then puts in redis and redirects the user to long url.
+
